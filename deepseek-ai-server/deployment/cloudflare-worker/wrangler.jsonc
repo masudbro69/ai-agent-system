@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deepseek-gateway",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Passes a visitor's disconnect on, so the model stops writing.
+  "compatibility_flags": ["request_signal_passthrough"],
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "../../frontend",
+    "binding": "ASSETS",
+    "run_worker_first": ["/v1/*", "/api/*", "/health"]
+  },
+
+  // Private route to your server. Paste the ID that `wrangler vpc service create` prints.
+  // Using a public address instead? Delete this block and set BACKEND_URL below.
+  "vpc_services": [{ "binding": "BACKEND", "service_id": "PASTE_YOUR_VPC_SERVICE_ID", "remote": true }],
+  // "vars": { "BACKEND_URL": "https://your-machine.your-tailnet.ts.net" },
+
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 240, "period": 60 } }]
+}

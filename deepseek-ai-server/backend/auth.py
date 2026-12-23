@@ -79,8 +79,8 @@ def via_gateway(request: Request) -> bool:
 
 
 def client_ip(request: Request) -> str:
-    # CF-Connecting-IP is only believable when our own gateway set it.
-    if via_gateway(request) and (ip := request.headers.get("cf-connecting-ip")):
+    # Anyone can send this header, so believe it only when our own gateway set it.
+    if via_gateway(request) and (ip := request.headers.get("x-client-ip")):
         return ip
     return request.client.host if request.client else "unknown"
 

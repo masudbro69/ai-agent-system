@@ -235,6 +235,11 @@ def test_gateway_secret(make_server):
         assert c.get("/health").status_code == 200
         assert c.get("/v1/models").status_code == 403
         assert c.get("/v1/models", headers={"X-Gateway-Secret": secret}).status_code == 200
+    with s.client("sk-wrong") as bad:  # each visitor behind the gateway has a separate budget
+        visitor = [{"X-Gateway-Secret": secret, "X-Client-IP": ip} for ip in ("203.0.113.1", "203.0.113.2")]
+        codes = [bad.get("/v1/models", headers=visitor[0]).status_code for _ in range(21)]
+        assert codes[0] == 401 and codes[-1] == 429
+        assert bad.get("/v1/models", headers=visitor[1]).status_code == 401
 
 
 def test_cors_is_opt_in(server, make_server):

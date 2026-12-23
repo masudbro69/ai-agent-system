@@ -1,0 +1,7 @@
+{
+  "name": "deepseek-gateway",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "tail": "wrangler tail" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
