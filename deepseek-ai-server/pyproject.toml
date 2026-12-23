@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "ASYNC"]
+ignore = ["B008", "S101"]  # FastAPI's Depends() defaults; assert
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_model: needs a downloaded DeepSeek GGUF (set REAL_MODEL_DIR)"]

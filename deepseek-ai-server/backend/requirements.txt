@@ -1,0 +1,10 @@
+# Direct dependencies. constraints.txt pins everything they pull in.
+-c constraints.txt
+fastapi==0.168.4
+httpx==0.29.0
+jinja2==3.1.6
+llama-cpp-python==0.3.38
+psutil==7.2.2
+pydantic==2.14.4
+pydantic-settings==2.16.4
+uvicorn==0.58.0
